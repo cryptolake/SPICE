@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPICE</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HERO - Earth from orbit -->
+<div class="hero" id="hero">
+  <video id="heroVideo" autoplay muted loop playsinline>
+    <source src="hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-vignette"></div>
+  <div class="hero-haze"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="hero-logo">
+      <svg width="44" height="44" viewBox="0 0 40 40"><g transform="translate(20,20)"><ellipse cx="0" cy="0" rx="16" ry="6" fill="none" stroke="rgba(212,184,150,0.2)" stroke-width="0.5" transform="rotate(-28)"/><circle cx="0" cy="0" r="5" fill="none" stroke="var(--accent)" stroke-width="0.8"/><circle cx="0" cy="0" r="1.5" fill="var(--accent)" opacity="0.5"/><circle cx="14" cy="-4" r="1" fill="var(--sand)" transform="rotate(-10)" opacity="0.7"/></g></svg>
+      <div class="hero-logo-text">SPICE</div>
+    </div>
+    <div class="hero-rule"></div>
+    <div class="hero-tagline">See everything. From orbit.</div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="scroll-cue-line"></div></div>
+</div>
+
+<!-- VIZ CANVAS -->
+<div class="viz-section" id="vizSection">
+  <div class="viz-wrap">
+    <div class="hud-col hud-col-left">
+      <div class="hud"><div class="live-label-tag">Live Network</div><div class="live-label-title">The subnet, right now</div></div>
+      <div class="hud">SENTINEL-2 FEED<br><span class="hud-val" id="hudBand">BAND: MSI 13CH</span><br>RES: 10M/PX</div>
+      <div class="hud"><span id="hudLat">LAT: --</span><br><span id="hudLon">LON: --</span><br>TILE: <span id="hudTile">--</span></div>
+      <div class="hud feed" id="feedTicker"></div>
+    </div>
+    <div class="hud-col hud-col-right">
+      <div class="hud">SPICE NETWORK<br><span class="hud-val" id="hudMiners">MINERS: --</span><br><span id="hudStatus">STATUS: PROCESSING</span></div>
+      <div class="hud">THROUGHPUT<br><span class="hud-val" id="hudThroughput">-- TILES/MIN</span><br>UPTIME: <span id="hudUptime">--</span></div>
+      <div class="hud scores" id="scoreBoard"></div>
+    </div>
+    <div class="crosshair"><div class="ch-h"></div><div class="ch-v"></div><div class="ch-corner ch-corner-tl"></div><div class="ch-corner ch-corner-tr"></div><div class="ch-corner ch-corner-bl"></div><div class="ch-corner ch-corner-br"></div></div>
+    <div class="tile-grid" id="tileGrid"></div>
+    <div class="scan-line"></div>
+    <div class="miner-ring" id="minerRing"></div>
+  </div>
+</div>
+
+<div class="accent-line"></div>
+
+<section id="platform" class="sec reveal">
+  <div class="sec-label">Platform</div>
+  <div class="sec-title">Enterprise satellite intelligence, decentralized</div>
+  <div class="sec-subtitle">Free orbital imagery meets competitive AI. Earth observation reserved for governments and billion-dollar companies, now available to everyone.</div>
+  <div class="value-row">
+    <div class="value-item"><div class="value-num">01</div><div class="value-title">Global Coverage</div><div class="value-text">Sentinel-2 captures every point on Earth every 5 days across 13 spectral bands at 10m resolution. SPICE makes that data actionable through AI.</div></div>
+    <div class="value-item"><div class="value-num">02</div><div class="value-title">Competitive AI</div><div class="value-text">Hundreds of independent AI teams compete to deliver the best models. State-of-the-art results without building or maintaining ML infrastructure.</div></div>
+    <div class="value-item"><div class="value-num">03</div><div class="value-title">Fraction of the Cost</div><div class="value-text">No per-seat licensing, no per-km pricing. Classification, detection, and change monitoring through a single API at radically lower cost.</div></div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num" data-count="10">0</div><div class="stat-lbl">Resolution (m)</div></div>
+    <div class="stat-item"><div class="stat-num" data-count="5">0</div><div class="stat-lbl">Day Revisit</div></div>
+    <div class="stat-item"><div class="stat-num" data-count="13">0</div><div class="stat-lbl">Spectral Bands</div></div>
+    <div class="stat-item"><div class="stat-num" data-count="100">0</div><div class="stat-lbl">x Cost Reduction</div></div>
+  </div>
+</section>
+<div class="thin-line"></div>
+<section id="solutions" class="sec reveal">
+  <div class="sec-label">Solutions</div>
+  <div class="sec-title">What you can monitor</div>
+  <div class="sec-subtitle">Every five days, a constellation of satellites photographs the entire planet. SPICE turns those photographs into decisions.</div>
+  <div class="cases">
+    <div class="case"><div class="case-tag">Compliance</div><div class="case-content"><div class="case-title">EUDR &amp; CSRD Monitoring</div><div class="case-desc">Automated deforestation detection and supply chain verification for EU regulation compliance. Continuous monitoring replaces annual audits with real-time evidence.</div></div></div>
+    <div class="case"><div class="case-tag">Agriculture</div><div class="case-content"><div class="case-title">Crop Intelligence</div><div class="case-desc">Vegetation indices, yield prediction, and field-level health monitoring from multispectral analysis. Turn 13 spectral bands into precision farming insights.</div></div></div>
+    <div class="case"><div class="case-tag">Insurance</div><div class="case-content"><div class="case-title">Risk &amp; Damage Assessment</div><div class="case-desc">Before-and-after change detection for natural disaster response, property assessment, and parametric insurance triggers. Objective, timestamped orbital evidence.</div></div></div>
+    <div class="case"><div class="case-tag">Climate</div><div class="case-content"><div class="case-title">Carbon &amp; Environmental Tracking</div><div class="case-desc">Biomass estimation, land use change quantification, and environmental variable regression for carbon markets, ESG reporting, and conservation monitoring.</div></div></div>
+  </div>
+</section>
+<div class="thin-line"></div>
+<div class="dual-section reveal" id="network">
+  <div class="sec-label">Participate</div>
+  <div class="sec-title">Two ways in</div>
+  <div class="sec-subtitle">The intelligence improves because the network rewards it. The network grows because the intelligence is real.</div>
+  <div class="dual-grid">
+    <div class="dual-col"><div class="dual-badge">For Enterprises</div><div class="dual-title">Consume Intelligence</div><div class="dual-text">Query a global network of earth observation AI through a single API. Pay per inference. No model training, no data pipelines, no satellite contracts.</div><ul class="dual-list"><li>Land classification</li><li>Semantic segmentation</li><li>Change detection</li><li>Object detection</li><li>Environmental regression</li></ul></div>
+    <div class="dual-col"><div class="dual-badge">For AI Teams</div><div class="dual-title">Mine with Intelligence</div><div class="dual-text">Register as a miner and compete. Submit models that solve real-world satellite tasks. Better models earn more TAO. Pure meritocracy.</div><ul class="dual-list"><li>Free Sentinel-2 training data</li><li>Objective evaluation metrics</li><li>TAO emissions for top performers</li><li>No GPU requirements</li><li>Proof of intelligence, not proof of GPU</li></ul></div>
+  </div>
+</div>
+<div class="thin-line"></div>
+<section class="sec reveal">
+  <div class="sec-label">How It Works</div>
+  <div class="sec-title">From orbit to insight in four steps</div>
+  <div class="steps-row">
+    <div class="step"><div class="step-n">01</div><div class="step-t">Ingest</div><div class="step-d">Sentinel-2 imagery is automatically ingested, tiled, and distributed to the network as standardized evaluation tasks.</div></div>
+    <div class="step"><div class="step-n">02</div><div class="step-t">Compete</div><div class="step-d">Miners submit model outputs for classification, segmentation, detection, and regression. Every submission scored against ground truth.</div></div>
+    <div class="step"><div class="step-n">03</div><div class="step-t">Validate</div><div class="step-d">Validators run objective evaluation using IoU, F1, RMSE, and mAP. Consensus determines miner rankings and emission weights.</div></div>
+    <div class="step"><div class="step-n">04</div><div class="step-t">Serve</div><div class="step-d">Top-ranked models serve enterprise API requests. Customers get state-of-the-art results. Miners earn TAO. The cycle continues.</div></div>
+  </div>
+</section>
+<div class="thin-line"></div>
+<section class="sec reveal" id="roadmap">
+  <div class="sec-label">Roadmap</div>
+  <div class="sec-title">From subnet to constellation</div>
+  <div class="sec-subtitle">SPICE begins as a Bittensor subnet. It ends as a vertically integrated satellite intelligence company.</div>
+  <div class="timeline">
+    <div class="tl-phase"><div class="tl-label">Phase I</div><div class="tl-title">Subnet Launch</div><div class="tl-item">Sentinel-2 data pipeline</div><div class="tl-item">Multi-task AI evaluation</div><div class="tl-item">Miner onboarding</div><div class="tl-item">Enterprise API beta</div></div>
+    <div class="tl-phase"><div class="tl-label">Phase II</div><div class="tl-title">Scale &amp; Revenue</div><div class="tl-item">Commercial API launch</div><div class="tl-item">Multi-sensor fusion</div><div class="tl-item">Temporal analysis</div><div class="tl-item">Compliance certification</div></div>
+    <div class="tl-phase"><div class="tl-label">Phase III</div><div class="tl-title">Constellation</div><div class="tl-item">Proprietary satellite design</div><div class="tl-item">Sub-meter resolution</div><div class="tl-item">Real-time revisit</div><div class="tl-item">Full vertical integration</div></div>
+  </div>
+</section>
+
+<!-- GLOBE + THE SPICE MUST FLOW -->
+<div class="sphere-section" id="sphereSection">
+  <canvas id="sphereCanvas"></canvas>
+  <div class="sphere-text reveal">
+    <div class="sphere-label">Orbital Intelligence</div>
+    <div class="sphere-title">The SPICE must flow</div>
+    <div class="sphere-sub">A decentralized constellation of AI miners competing to extract intelligence from every pixel of Earth's surface.</div>
+    <div class="sphere-actions">
+      <a href="#" class="btn btn-fill">Request API Access</a>
+      <a href="#network" class="btn btn-spice">Join the Network</a>
+      <a href="#" class="btn btn-outline">Docs</a>
+    </div>
+    <div class="sphere-nav">
+      <a href="#platform">Platform</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#network">Network</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">SPICE</div>
+  <div class="foot-expansion">Satellite Processing &amp; Intelligence Compute Engine</div>
+  <div class="foot-nav"><a href="#platform">Platform</a><a href="#solutions">Solutions</a><a href="#network">Network</a><a href="#roadmap">Roadmap</a><a href="#">Docs</a><a href="#cta">API Access</a></div>
+  <div class="foot-links"><a href="#">GitHub</a><a href="#">Discord</a><a href="#">Twitter</a></div>
+  <div class="foot-bottom"><div class="foot-copy">SPICE SUBNET &middot; BITTENSOR NETWORK &middot; 2026</div><div class="foot-copy">POWERED BY TAO</div></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
